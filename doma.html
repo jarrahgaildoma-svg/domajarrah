@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First HTML Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #c0c0c0;
+        }
+
+        .header {
+            background-color: #f5e6b3;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #333;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .bubble {
+            background-color: #e8e8e8;
+            border: 3px solid #333;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.3em;
+        }
+
+        .arrow {
+            display: inline-block;
+            width: 80px;
+            height: 40px;
+            background-color: #f5a742;
+            clip-path: polygon(0 0, 75% 0, 100% 50%, 75% 100%, 0 100%);
+            margin: 0 20px;
+            vertical-align: middle;
+        }
+
+        .btn {
+            background-color: #f5e6b3;
+            border: 3px solid #333;
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #f5d98b;
+            transform: scale(1.05);
+        }
+
+        .home-content {
+            text-align: center;
+        }
+
+        .info-box {
+            background-color: #e8e8e8;
+            border: 3px solid #333;
+            border-radius: 20px;
+            padding: 15px 25px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 1em;
+        }
+
+        .info-box strong {
+            font-weight: bold;
+        }
+
+        .motto-box {
+            background-color: #e8e8e8;
+            border: 3px solid #333;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .motto-box strong {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .motto-box em {
+            font-style: italic;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .about-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .description-box {
+            background-color: #e8e8e8;
+            border: 3px solid #333;
+            border-radius: 30px;
+            padding: 30px;
+            font-style: italic;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .section-box {
+            background-color: #e8e8e8;
+            border: 3px solid #333;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .section-title {
+            background-color: #fff;
+            border: 3px solid #333;
+            border-radius: 20px;
+            padding: 10px 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .section-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section-box li {
+            margin: 12px 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .section-box a {
+            color: #333;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .section-box a:hover {
+            text-decoration: underline;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="header">
+            <h1>HI! THIS IS MY FIRST HTML WEBSITE!</h1>
+        </div>
+        <div class="container home-content">
+            <div class="bubble">
+                <strong>Wondering who i am?</strong>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: center; margin: 30px 0;">
+                <span class="arrow"></span>
+                <button class="btn" onclick="showPage('about')">ABOUT ME</button>
+            </div>
+
+            <div class="bubble">
+                Feel free to click the button to get to know me better.
+            </div>
+        </div>
+    </div>
+
+    <!-- About Me Page -->
+    <div id="about" class="page">
+        <div class="header">
+            <h1>ABOUT ME</h1>
+        </div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-left">
+                    <div class="info-box">
+                        <strong>NAME: JARRAH GAIL G. DOMA</strong>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>AGE: 18yrs old</strong>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>ADDRESS: Jose Panganiban, Philippines</strong>
+                    </div>
+                    
+                    <div class="motto-box">
+                        <strong>MOTTO IN LIFE:</strong>
+                        <em>Walking toward my future at my own pace — the rest? Bahala na si Batman.</em>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="description-box">
+                        A simple learner who enjoys growing slowly, exploring creativity, and finding peace in everyday moments.
+                    </div>
+                    
+                    <button class="btn" onclick="showPage('favorites')" style="margin-top: 20px; width: 100%;">
+                        Get to know me better
+                    </button>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showPage('home')" style="margin-top: 30px;">
+                ← Back to Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Favorites Page -->
+    <div id="favorites" class="page">
+        <div class="header">
+            <h1>ABOUT ME</h1>
+        </div>
+        <div class="container">
+            <div class="favorites-grid">
+                <div class="section-box">
+                    <div class="section-title">FAVORITES</div>
+                    <ul>
+                        <li><strong>• Color:</strong> Blue, Gray, Nude</li>
+                        <li><strong>• Movie:</strong> Mean Girls</li>
+                        <li><strong>• Food:</strong> Adobo</li>
+                        <li><strong>• Music:</strong> KLWKN</li>
+                        <li><strong>• Hobby:</strong> Eating</li>
+                        <li><strong>• Comfort thing:</strong> Food</li>
+                    </ul>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">SOCIALS</div>
+                    <ul>
+                        <li><strong>• Facebook:</strong><br>
+                            <a href="https://www.facebook.com/share/1BfZ2AJ4ip/" target="_blank">
+                                https://www.facebook.com/share/1BfZ2AJ4ip/
+                            </a>
+                        </li>
+                        <li><strong>• Instagram:</strong><br>
+                            <a href="https://www.instagram.com/dm_mengz?igsh=Zm90cjl5bzV6cjQ1" target="_blank">
+                                https://www.instagram.com/dm_mengz?igsh=Zm90cjl5bzV6cjQ1
+                            </a>
+                        </li>
+                        <li><strong>• Gmail:</strong><br>
+                            <a href="mailto:jarrahgaildoma@gmail.com">
+                                jarrahgaildoma@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showPage('about')" style="margin-top: 30px;">
+                ← Back to About
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
